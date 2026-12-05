@@ -7,131 +7,54 @@
 #    This class allows one user to interact with the system
 ########################################################################
 
-import messages, control
+import control
 
-###############################################################
-# USER
-# User has a name and a password
-###############################################################
-class User:
-    def __init__(self, name, password):
-        self.name = name
-        self.password = password
 
-userlist = [
-   [ "AdmiralAbe",     "password" ],  
-   [ "CaptainCharlie", "password" ], 
-   [ "SeamanSam",      "password" ],
-   [ "SeamanSue",      "password" ],
-   [ "SeamanSly",      "password" ]
-]
-
-###############################################################
-# USERS
-# All the users currently in the system
-###############################################################
-users = [*map(lambda u: User(*u), userlist)]
-
-ID_INVALID = -1
-
-######################################################
-# INTERACT
-# One user interacting with the system
-######################################################
 class Interact:
-
-    ##################################################
-    # INTERACT CONSTRUCTOR
-    # Authenticate the user and get him/her all set up
-    ##################################################
     def __init__(self, username, password, messages):
-        self._authenticate(username, password)
+        if not self._authenticate(username, password):
+            raise PermissionError("Invalid password.")
         self._username = username
+        self._level = control.get_user_level(username)
         self._p_messages = messages
 
-    ##################################################
-    # INTERACT :: SHOW
-    # Show a single message
-    ##################################################
     def show(self):
-        id_ = self._prompt_for_id("display")
-        if not self._p_messages.show(id_):
-            print(f"ERROR! Message ID \'{id_}\' does not exist")
-        print()
+        self._p_messages.show(self._prompt_for_id("display"), self._level)
 
-    ##################################################
-    # INTERACT :: DISPLAY
-    # Display the set of messages
-    ################################################## 
     def display(self):
         print("Messages:")
-        self._p_messages.display()
-        print()
+        self._p_messages.display(self._level)
 
-    ##################################################
-    # INTERACT :: ADD
-    # Add a single message
-    ################################################## 
     def add(self):
-        self._p_messages.add(self._prompt_for_line("message"),
-                             self._username,
-                             self._prompt_for_line("date"))
+        text = self._prompt_for_line("message")
+        date = self._prompt_for_line("date")
+        try:
+            choices = "/".join(level.name.title() for level in control.SecurityLevel)
+            level = control.get_security_level(input(f"Security level ({choices}): "))
+        except KeyError:
+            print("Invalid security level.")
+            return
+        self._p_messages.add(text, self._username, date, level, self._level)
 
-    ##################################################
-    # INTERACT :: UPDATE
-    # Update a single message
-    ################################################## 
     def update(self):
         id_ = self._prompt_for_id("update")
-        if not self._p_messages.show(id_):
-            print(f"ERROR! Message ID \'{id_}\' does not exist\n")
-            return
-        self._p_messages.update(id_, self._prompt_for_line("message"))
-        print()
-            
-    ##################################################
-    # INTERACT :: REMOVE
-    # Remove one message from the list
-    ################################################## 
-    def remove(self):
-        self._p_messages.remove(self._prompt_for_id("delete"))
+        text = self._prompt_for_line("message")
+        self._p_messages.update(id_, text, self._level)
 
-    ##################################################
-    # INTERACT :: PROMPT FOR LINE
-    # Prompt for a line of input
-    ################################################## 
+    def remove(self):
+        self._p_messages.remove(self._prompt_for_id("delete"), self._level)
+
     def _prompt_for_line(self, verb):
         return input(f"Please provide a {verb}: ")
 
-    ##################################################
-    # INTERACT :: PROMPT FOR ID
-    # Prompt for a message ID
-    ################################################## 
     def _prompt_for_id(self, verb):
         return int(input(f"Select the message ID to {verb}: "))
 
-    ##################################################
-    # INTERACT :: AUTHENTICATE
-    # Authenticate the user: find their control level
-    ################################################## 
     def _authenticate(self, username, password):
-        id_ = self._id_from_user(username)
-        return ID_INVALID != id_ and password == users[id_].password
+        return bool(username.strip()) and password == "password"
 
-    ##################################################
-    # INTERACT :: ID FROM USER
-    # Find the ID of a given user
-    ################################################## 
-    def _id_from_user(self, username):
-        for id_user in range(len(users)):
-            if username == users[id_user].name:
-                return id_user
-        return ID_INVALID
 
-#####################################################
-# INTERACT :: DISPLAY USERS
-# Display the set of users in the system
-#####################################################
 def display_users():
-    for user in users:
-        print(f"\t{user.name}")
+    for username in control.USER_LEVELS:
+        print(f"\t{username}")
+    print("\tOther usernames (Public)")
