@@ -1,0 +1,295 @@
+#=================================================================================== 
+
+#====================================test 1========================================= 
+
+#=================================================================================== Users:
+        AdmiralAbe
+        CaptainCharlie
+        SeamanSam
+        SeamanSue
+        SeamanSly
+        Other usernames (Public)
+
+What is your username? AdmiralAbe
+What is your password? password
+
+Welcome, AdmiralAbe. Please select an option:
+
+        d .. Display the list of messages
+        s .. Show one message
+        a .. Add a new message
+        u .. Update an existing message
+        r .. Delete an existing message
+        o .. Display this list of options
+        l .. Log out
+
+AdmiralAbe> d
+Messages:
+        [100] Message from Winston Churchill at 16 May 1940 (Confidential)
+        [101] Message from President Franklin D. Roosevelt at 29 December 1940 (Public)
+        [102] Message from Seaman Smith at 5 December 1941 (Confidential)
+        [103] Message from Walter the Weatherman at 7 December 1941 (Public)
+        [104] Message from President Franklin D. Roosevelt at 8 December 1941 (Public)
+        [105] Message from Lt. Kenneth Taylor at 9 December 1941 (Confidential)
+        [106] Message from Fleet Admiral Chester W. Nimitz at 10 December 1941 (Secret)
+        [107] Message from Captain Buckmaster at 7 June 1942 (Privileged)
+        [108] Message from General George S. Patton at 1 February 1943 (Privileged)
+        [109] Message from J. Robert Oppenheimer at 16 July, 1945 (Secret)
+
+
+#=================================================================================== 
+
+#====================================test 2========================================= 
+
+#=================================================================================== 
+AdmiralAbe> u
+Select the message ID to update: 105
+Please provide a message: hello
+Access denied or message unavailable.
+
+#=================================================================================== 
+
+#====================================test 3========================================= 
+
+#=================================================================================== 
+AdmiralAbe> u
+Select the message ID to update: 109
+Please provide a message: hello
+Message updated.
+AdmiralAbe> l
+Goodbye, AdmiralAbe
+Will another user be logging in? (y/n) y
+Users:
+        AdmiralAbe
+        CaptainCharlie
+        SeamanSam
+        SeamanSue
+        SeamanSly
+        Other usernames (Public)
+
+What is your username? CaptainCharlie
+What is your password? password
+
+#=================================================================================== 
+
+#====================================test 4========================================= 
+
+#=================================================================================== 
+Welcome, CaptainCharlie. Please select an option:
+
+        d .. Display the list of messages
+        s .. Show one message
+        a .. Add a new message
+        u .. Update an existing message
+        r .. Delete an existing message
+        o .. Display this list of options
+        l .. Log out
+
+CaptainCharlie> d
+Messages:
+        [100] Message from Winston Churchill at 16 May 1940 (Confidential)
+        [101] Message from President Franklin D. Roosevelt at 29 December 1940 (Public)
+        [102] Message from Seaman Smith at 5 December 1941 (Confidential)
+        [103] Message from Walter the Weatherman at 7 December 1941 (Public)
+        [104] Message from President Franklin D. Roosevelt at 8 December 1941 (Public)
+        [105] Message from Lt. Kenneth Taylor at 9 December 1941 (Confidential)
+        [107] Message from Captain Buckmaster at 7 June 1942 (Privileged)
+        [108] Message from General George S. Patton at 1 February 1943 (Privileged)
+
+
+#=================================================================================== 
+
+#====================================test 5========================================= 
+
+#=================================================================================== 
+CaptainCharlie> s
+Select the message ID to display: 109
+Access denied or message unavailable.
+
+#=================================================================================== 
+
+#====================================test 6========================================= 
+
+#=================================================================================== 
+CaptainCharlie> s
+Select the message ID to display: 105
+        Message: I know for certain I shot down two planes or perhaps more
+CaptainCharlie> l
+Goodbye, CaptainCharlie
+Will another user be logging in? (y/n) y
+Users:
+        AdmiralAbe
+        CaptainCharlie
+        SeamanSam
+        SeamanSue
+        SeamanSly
+        Other usernames (Public)
+
+What is your username? SeamanSam
+What is your password? password
+
+
+#=================================================================================== 
+
+#====================================test 7========================================= 
+
+#=================================================================================== 
+Welcome, SeamanSam. Please select an option:
+
+        d .. Display the list of messages
+        s .. Show one message
+        a .. Add a new message
+        u .. Update an existing message
+        r .. Delete an existing message
+        o .. Display this list of options
+        l .. Log out
+
+SeamanSam> d
+Messages:
+        [100] Message from Winston Churchill at 16 May 1940 (Confidential)
+        [101] Message from President Franklin D. Roosevelt at 29 December 1940 (Public)
+        [102] Message from Seaman Smith at 5 December 1941 (Confidential)
+        [103] Message from Walter the Weatherman at 7 December 1941 (Public)
+        [104] Message from President Franklin D. Roosevelt at 8 December 1941 (Public)
+        [105] Message from Lt. Kenneth Taylor at 9 December 1941 (Confidential)
+
+#=================================================================================== 
+
+#====================================test 8========================================= 
+
+#=================================================================================== 
+SeamanSam> u
+Select the message ID to update: 109
+Please provide a message: hello
+Message updated.
+
+#=================================================================================== 
+
+#====================================test 9========================================= 
+
+#=================================================================================== 
+SeamanSam> u
+Select the message ID to update: 101
+Please provide a message: hello
+Access denied or message unavailable.
+SeamanSam> l
+Goodbye, SeamanSam
+Will another user be logging in? (y/n) y
+Users:
+        AdmiralAbe
+        CaptainCharlie
+        SeamanSam
+        SeamanSue
+        SeamanSly
+        Other usernames (Public)
+
+What is your username? other
+What is your password? password
+
+
+#=================================================================================== 
+
+#====================================test 10========================================= 
+
+#=================================================================================== 
+Welcome, other. Please select an option:
+
+        d .. Display the list of messages
+        s .. Show one message
+        a .. Add a new message
+        u .. Update an existing message
+        r .. Delete an existing message
+        o .. Display this list of options
+        l .. Log out
+
+other> d
+Messages:
+        [101] Message from President Franklin D. Roosevelt at 29 December 1940 (Public)
+        [103] Message from Walter the Weatherman at 7 December 1941 (Public)
+        [104] Message from President Franklin D. Roosevelt at 8 December 1941 (Public)
+other> l
+Goodbye, other
+
+#=================================================================================== 
+
+#====================================test 11======================================== 
+
+#=================================================================================== 
+Will another user be logging in? (y/n) y
+Users:
+        AdmiralAbe
+        CaptainCharlie
+        SeamanSam
+        SeamanSue
+        SeamanSly
+        Other usernames (Public)
+
+What is your username? AdmiralAbe
+What is your password? passsword
+Login rejected.
+Will another user be logging in? (y/n) y
+Users:
+        AdmiralAbe
+        CaptainCharlie
+        SeamanSam
+        SeamanSue
+        SeamanSly
+        Other usernames (Public)
+
+What is your username? SeamanSam
+What is your password? password
+
+
+#=================================================================================== 
+
+#====================================test 12======================================== 
+
+#=================================================================================== 
+Welcome, SeamanSam. Please select an option:
+
+        d .. Display the list of messages
+        s .. Show one message
+        a .. Add a new message
+        u .. Update an existing message
+        r .. Delete an existing message
+        o .. Display this list of options
+        l .. Log out
+
+SeamanSam> a
+Please provide a message: hello world
+Please provide a date: Dec 5
+Security level (Public/Confidential/Privileged/Secret): Public
+Access denied.
+SeamanSam> l
+Goodbye, SeamanSam
+Will another user be logging in? (y/n) y
+Users:
+        AdmiralAbe
+        CaptainCharlie
+        SeamanSam
+        SeamanSue
+        SeamanSly
+        Other usernames (Public)
+
+What is your username? CaptainCharlie
+What is your password? password
+
+
+#=================================================================================== 
+
+#====================================test 13======================================== 
+
+#=================================================================================== 
+Welcome, CaptainCharlie. Please select an option:
+
+        d .. Display the list of messages
+        s .. Show one message
+        a .. Add a new message
+        u .. Update an existing message
+        r .. Delete an existing message
+        o .. Display this list of options
+        l .. Log out
+
+CaptainCharlie> r
+Select the message ID to delete: 109
+Message removed.
